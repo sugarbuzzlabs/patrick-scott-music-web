@@ -10,6 +10,8 @@ The live request queue uses a Netlify Function and Netlify Blobs. Audience reque
 
 ## Local development
 
+Use Node.js 24 (also used by CI and Netlify).
+
 ```sh
 npm ci
 npm run dev
@@ -20,11 +22,15 @@ Open `http://localhost:4321`. Edit the JSON files in `src/data/` to update shows
 ## Validation
 
 ```sh
+npm audit
+npm test
 npm run check
 npm run build
 ```
 
 `npm run build` regenerates assets and writes the production site to `dist/`. `npm run preview` serves that output locally. Static output alone does not provide the live queue or hosted form processing.
+
+The scoped `svgo` override uses patched `css-what` 8.1 until SVGO updates its dependency range. The dependency tests exercise Astro’s SVG optimizer with class, attribute, child, and pseudo-class selectors on the supported Node runtime.
 
 ## Design
 
