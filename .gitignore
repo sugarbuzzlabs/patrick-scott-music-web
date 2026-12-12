@@ -15,3 +15,8 @@ public/icon-512.png
 public/favicon-32.png
 public/favicon.ico
 public/og-image.jpg
+
+# Private imports and exported archives
+docs/onsong-import/
+docs/OnSong*.backup
+docs/*.zip
